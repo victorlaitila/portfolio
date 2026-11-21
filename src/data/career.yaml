@@ -142,7 +142,7 @@ projects:
   - name: Flagship + MCP
     description: A feature flag management platform with a dashboard for controlling releases across development, staging and production, and a demo storefront whose behaviour changes live as flags are toggled. Users can target specific customers and segments, roll features out gradually, run multivariate experiments and roll back any change from a full audit log, with role-based permissions guarding each environment. An MCP (Model Context Protocol) server lets AI assistants like Claude Code inspect flags, plan changes and apply them through the same API, while production stays read-only so a human always has the final say.
     url: https://github.com/victorlaitila/flagship-mcp
-    cv_summary: React/TypeScript and Node.js (Express) feature flag platform with targeted rollouts, real-time updates, audit-logged rollbacks and a custom MCP server allowing AI agents to safely configure flags.
+    cv_summary: React/TypeScript and Node.js (Express) feature flag platform on AWS (Lambda, DynamoDB) with targeted rollouts, real-time updates, audit-logged rollbacks and an MCP server letting AI agents safely configure flags.
     badge: Beta
     image: flagship-thumbnail.webp
     tags:
@@ -151,9 +151,11 @@ projects:
       - Tailwind CSS
       - Node.js (Express)
       - SQLite
+      - AWS (Lambda, DynamoDB, CDK)
       - Vitest
       - Playwright
       - GitHub Actions
+    demo: https://flagship.victorlaitila.com/
 
   - name: AI Article Summarizer
     description: A full-stack web application that extracts and summarizes content from URLs, uploaded files, and free text using a BART transformer model (facebook/bart-large-cnn) through the Hugging Face Inference API. Users can generate summaries in multiple modes, extract keywords automatically, save summaries to a personal library, access text-to-speech playback, and easily copy, download, or share results. A rate-limited FastAPI backend combines web scraping and PDF extraction with the model to deliver concise, non-destructive summaries, helping readers quickly grasp article content without losing important context.
