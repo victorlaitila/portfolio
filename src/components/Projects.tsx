@@ -2,6 +2,7 @@ import { ExternalLink, Github, Youtube } from "lucide-react";
 import { SECTION_IDS } from "@/config/site";
 import { getCareerData } from "@/data";
 import type { Project } from "@/data/types";
+import { cn } from "@/lib/utils";
 import backgroundImg from "@/assets/background-projects.webp";
 import { GlowCard } from "./GlowCard";
 import { Section } from "./Section";
@@ -14,11 +15,17 @@ const PROJECT_LINKS = [
   { field: "video", label: "Video", icon: Youtube, iconClassName: "h-6 w-4" },
 ] as const;
 
-function ProjectCard({ project }: { project: Project }) {
+interface ProjectCardProps {
+  project: Project;
+  /** Fills a whole row, with the image beside the text on wide screens. */
+  wide?: boolean;
+}
+
+function ProjectCard({ project, wide }: ProjectCardProps) {
   return (
-    <GlowCard>
+    <GlowCard className={cn(wide && "md:col-span-2 lg:grid lg:grid-cols-2")}>
       <a href={project.demo ?? project.video ?? project.url ?? undefined} {...EXTERNAL}>
-        <div className="relative overflow-hidden aspect-video">
+        <div className={cn("relative overflow-hidden aspect-video", wide && "lg:aspect-auto lg:h-full")}>
           <img
             src={project.image}
             alt={project.name}
@@ -67,8 +74,9 @@ export function Projects() {
   return (
     <Section id={SECTION_IDS.projects} title="Featured Projects" background={backgroundImg}>
       <div className="grid md:grid-cols-2 gap-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+        {projects.map((project, index) => (
+          // With an odd number of projects, the first one gets its own row, so the last row is never half empty.
+          <ProjectCard key={project.name} project={project} wide={index === 0 && projects.length % 2 === 1} />
         ))}
       </div>
     </Section>

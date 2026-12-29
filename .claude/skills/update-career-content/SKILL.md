@@ -22,7 +22,8 @@ file, but some need companion edits that are easy to miss. Work through the rele
 
 ## 2. Companion edits
 
-**New project** (shown in the Projects grid):
+**New project** (shown in the Projects grid in the order of `career.yaml`; with an odd number of
+projects, the first one fills a whole row):
 1. Put the thumbnail in `src/assets/` as WebP (16:9, ~1280px wide, like the existing
    `*-thumbnail.webp` files), e.g. `cwebp -q 85 -resize 1280 0 in.png -o out.webp`.
 2. In `career.yaml`, set `image: <filename>` and include at least one of `url` (GitHub), `demo`,
@@ -31,7 +32,9 @@ file, but some need companion edits that are easy to miss. Work through the rele
    filename. A unit test fails if this mapping is missing.
 4. YouTube links must be exactly `https://www.youtube.com/watch?v=<11-char id>`, with no trailing
    `/` and no extra query parameters.
-5. Add `tags` for the badges on the card, and optionally `badge: Beta` for a label on the thumbnail.
+5. Add `tags` for the badges on the card: at most 10, in the order frontend, backend, AI, data, cloud,
+   testing, CI, monitoring. Leave out small libraries, and spell a technology the same way as the
+   other projects do. Optionally add `badge: Beta` for a label on the thumbnail.
 6. To also list it under "Selected Projects" on the CV, give it a `cv_summary`: one line (~1.5 lines
    printed) naming the main technologies. Projects without one stay off the CV. The project name
    links to `demo`, or to `url` if there is no demo.

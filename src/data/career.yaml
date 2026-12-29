@@ -139,7 +139,21 @@ skills:
     - MCP Servers
 
 projects:
-  - name: Flagship + MCP
+  - name: Memoria
+    description: "A private, shared memory for AI assistants: tell one AI app that your plans have changed, and the others will know it too. An MCP (Model Context Protocol) server connects apps like ChatGPT and Claude to the user's personal knowledge base and gives each app only the data it needs and has permission to see. When something changes, Memoria finds what else is affected, and the suggested updates are checked with fixed rules and a second AI model. Nothing is saved until the user approves it in a dashboard on desktop or mobile. Memoria runs both on the user's own computer and in the cloud, and keeps the two in sync automatically."
+    url: https://github.com/victorlaitila/memoria
+    cv_summary: TypeScript and Node.js MCP server on Cloudflare (Workers, Durable Objects) that gives AI apps like ChatGPT and Claude a private, shared memory, with updates checked by a second AI model and approved by the user.
+    image: memoria-thumbnail.webp
+    tags:
+      - TypeScript
+      - Node.js
+      - MCP
+      - Cloudflare (Workers, Durable Objects)
+      - Node Test Runner
+      - GitHub Actions
+    video: https://www.youtube.com/watch?v=827WBtQCVJk
+
+  - name: Flagship
     description: A feature flag management platform with a dashboard for controlling releases across development, staging and production, and a demo storefront whose behaviour changes live as flags are toggled. Users can target specific customers and segments, roll features out gradually, run multivariate experiments and roll back any change from a full audit log, with role-based permissions guarding each environment. An MCP (Model Context Protocol) server lets AI assistants like Claude Code inspect flags, plan changes and apply them through the same API, while production stays read-only so a human always has the final say.
     url: https://github.com/victorlaitila/flagship-mcp
     cv_summary: React/TypeScript and Node.js (Express) feature flag platform on AWS (Lambda, DynamoDB) with targeted rollouts, real-time updates, audit-logged rollbacks and an MCP server letting AI agents safely configure flags.
@@ -150,6 +164,7 @@ projects:
       - TypeScript
       - Tailwind CSS
       - Node.js (Express)
+      - MCP
       - SQLite
       - AWS (Lambda, DynamoDB, CDK)
       - Vitest
@@ -159,7 +174,6 @@ projects:
 
   - name: AI Article Summarizer
     description: A full-stack web application that extracts and summarizes content from URLs, uploaded files, and free text using a BART transformer model (facebook/bart-large-cnn) through the Hugging Face Inference API. Users can generate summaries in multiple modes, extract keywords automatically, save summaries to a personal library, access text-to-speech playback, and easily copy, download, or share results. A rate-limited FastAPI backend combines web scraping and PDF extraction with the model to deliver concise, non-destructive summaries, helping readers quickly grasp article content without losing important context.
-    cv_summary: React/TypeScript and Python (FastAPI) app that summarizes URLs, PDFs and text with a Hugging Face transformer model, backed by PostgreSQL, Docker and Sentry monitoring.
     url: https://github.com/victorlaitila/ai-article-summarizer
     image: article-summarizer-thumbnail.webp
     tags:
@@ -167,8 +181,9 @@ projects:
       - TypeScript
       - Tailwind CSS
       - Python (FastAPI)
-      - Docker
+      - Hugging Face
       - PostgreSQL
+      - Docker
       - Vitest
       - GitHub Actions
       - Sentry (Monitoring)
@@ -185,6 +200,7 @@ projects:
       - TypeScript
       - Tailwind CSS
       - Node.js (Fastify)
+      - Hugging Face
       - Redis (Upstash)
       - Vitest
       - GitHub Actions

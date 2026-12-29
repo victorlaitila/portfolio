@@ -21,6 +21,7 @@ import {
 import articleSummarizerThumbnail from "@/assets/article-summarizer-thumbnail.webp";
 import dependencyRiskScannerThumbnail from "@/assets/dependency-risk-scanner-thumbnail.webp";
 import flagshipThumbnail from "@/assets/flagship-thumbnail.webp";
+import memoriaThumbnail from "@/assets/memoria-thumbnail.webp";
 import soundAtlasThumbnail from "@/assets/sound-atlas-thumbnail.webp";
 
 export interface IconText {
@@ -98,6 +99,7 @@ export const portfolioExtensions: PortfolioExtensions = {
     "article-summarizer-thumbnail.webp": articleSummarizerThumbnail,
     "dependency-risk-scanner-thumbnail.webp": dependencyRiskScannerThumbnail,
     "flagship-thumbnail.webp": flagshipThumbnail,
+    "memoria-thumbnail.webp": memoriaThumbnail,
     "sound-atlas-thumbnail.webp": soundAtlasThumbnail,
   },
 };
